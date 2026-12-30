@@ -1,0 +1,9 @@
+<Project>
+  <!-- Copy this file to local.props and put your own folders in it. local.props is not committed. -->
+  <PropertyGroup>
+    <!-- a copy of the July 31st 2020 build with MelonLoader 0.7.3 on it, started once (the build reads its DLLs from there) -->
+    <GameDir>C:\FallGuys\client</GameDir>
+    <!-- the copy of the game that runs as the server (the built mod is copied into its Mods folder) -->
+    <ServerDir>C:\FallGuys\server</ServerDir>
+  </PropertyGroup>
+</Project>

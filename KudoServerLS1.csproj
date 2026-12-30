@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Your own folders go in local.props (copy local.props.example). Made for MelonLoader 0.7.3. -->
+  <Import Project="local.props" Condition="Exists('local.props')" />
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>KudoServerLS1</AssemblyName>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <GameDir Condition="'$(GameDir)' == ''">C:\FallGuys\client</GameDir>
+    <ServerDir Condition="'$(ServerDir)' == ''">C:\FallGuys\server</ServerDir>
+  </PropertyGroup>
+  <ItemGroup>
+  <Reference Include="Il2CppTheMultiplayerGuys.Utility"><HintPath>$(GameDir)\MelonLoader\Il2CppAssemblies\Il2CppTheMultiplayerGuys.Utility.dll</HintPath></Reference>
+    <Reference Include="MelonLoader"><HintPath>$(GameDir)\MelonLoader\net6\MelonLoader.dll</HintPath></Reference>
+    <Reference Include="0Harmony"><HintPath>$(GameDir)\MelonLoader\net6\0Harmony.dll</HintPath></Reference>
+    <Reference Include="Il2CppInterop.Runtime"><HintPath>$(GameDir)\MelonLoader\net6\Il2CppInterop.Runtime.dll</HintPath></Reference>
+    <Reference Include="Il2CppInterop.Common"><HintPath>$(GameDir)\MelonLoader\net6\Il2CppInterop.Common.dll</HintPath></Reference>
+    <Reference Include="Il2Cppmscorlib"><HintPath>$(GameDir)\MelonLoader\Il2CppAssemblies\Il2Cppmscorlib.dll</HintPath></Reference>
+    <Reference Include="Il2CppSystem.Core"><HintPath>$(GameDir)\MelonLoader\Il2CppAssemblies\Il2CppSystem.Core.dll</HintPath></Reference>
+    <!-- the networking types (FG_UnityInternetNetworkManager, GameMessage*, GameConnection...) live here -->
+    <Reference Include="Il2CppTheMultiplayerGuys.FGCommon"><HintPath>$(GameDir)\MelonLoader\Il2CppAssemblies\Il2CppTheMultiplayerGuys.FGCommon.dll</HintPath></Reference>
+    <!-- client-side code (ClientNetworkMessageProcessor, game states...), needed later -->
+    <Reference Include="Il2CppMT.FGClient"><HintPath>$(GameDir)\MelonLoader\Il2CppAssemblies\Il2CppMT.FGClient.dll</HintPath></Reference>
+    <Reference Include="Assembly-CSharp"><HintPath>$(GameDir)\MelonLoader\Il2CppAssemblies\Assembly-CSharp.dll</HintPath></Reference>
+    <!-- GameMessageBase derives from UNET HLAPI MessageBase, which lives here -->
+    <Reference Include="Il2Cppcom.unity.multiplayer-hlapi.Runtime"><HintPath>$(GameDir)\MelonLoader\Il2CppAssemblies\Il2Cppcom.unity.multiplayer-hlapi.Runtime.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.AudioModule"><HintPath>$(GameDir)\MelonLoader\Il2CppAssemblies\UnityEngine.AudioModule.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.AnimationModule"><HintPath>$(GameDir)\MelonLoader\Il2CppAssemblies\UnityEngine.AnimationModule.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.PhysicsModule"><HintPath>$(GameDir)\MelonLoader\Il2CppAssemblies\UnityEngine.PhysicsModule.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.AIModule"><HintPath>$(GameDir)\MelonLoader\Il2CppAssemblies\UnityEngine.AIModule.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(GameDir)\MelonLoader\Il2CppAssemblies\UnityEngine.CoreModule.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.UIModule"><HintPath>$(GameDir)\MelonLoader\Il2CppAssemblies\UnityEngine.UIModule.dll</HintPath></Reference>
+  </ItemGroup>
+  <!-- nothing from the game goes into bin: only the mod itself -->
+  <ItemDefinitionGroup>
+    <Reference><Private>false</Private></Reference>
+  </ItemDefinitionGroup>
+  <Target Name="CheckFolders" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(GameDir)\MelonLoader\Il2CppAssemblies')" Text="No MelonLoader\Il2CppAssemblies in '$(GameDir)'. Set GameDir in local.props (see README), and start the game once with MelonLoader so it makes them." />
+  </Target>
+  <!-- copy the built mod into the SERVER copy's Mods folder only (the normal client does not need it) -->
+  <Target Name="CopyToMods" AfterTargets="Build" Condition="Exists('$(ServerDir)')">
+    <Copy SourceFiles="$(OutputPath)$(AssemblyName).dll" DestinationFolder="$(ServerDir)\Mods" />
+  </Target>
+</Project>

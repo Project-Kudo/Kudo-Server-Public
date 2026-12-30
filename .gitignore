@@ -1,0 +1,19 @@
+# build output (the build copies game DLLs into bin: never commit these)
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+
+# your own paths
+local.props
+
+# editors
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# logs
+*.log

@@ -1,0 +1,42 @@
+Project Kudo License
+(the MIT License, plus a credit condition)
+
+Copyright (c) 2026 ByZN, Project Kudo
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+of the Software, and to permit persons to whom the Software is furnished to do
+so, subject to the following conditions:
+
+1. Notice. The above copyright notice and this whole license text shall be
+   included in all copies or substantial portions of the Software, in source
+   code or compiled form.
+
+2. Credit. Before you make the Software, or anything that contains or is based
+   on all or part of it, available to anyone else, you must credit
+   "Project Kudo" or "ByZN" with a link to https://github.com/Project-Kudo.
+   This covers sharing the code or a build of it, and also running a server
+   that other people play on. The credit must be easy to find for the people
+   who use it: for example in the README, on the website, in the Discord
+   server, or on a credits screen. It must stay there for as long as the
+   Software is available or in use.
+
+3. No false claims. You may not claim that you wrote the original Software, nor
+   suggest that Project Kudo or ByZN endorses or supports what you made with it.
+
+If you do not follow these conditions, the permissions above end. You get them
+back once you follow all of them again.
+
+This license covers only the code in this repository. It gives no rights to
+Fall Guys: Ultimate Knockout, its files, its name or its assets. Those belong
+to their owners.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
